@@ -1,101 +1,28 @@
 
-import json
-import os
+students = []
 
-FILE_NAME = "students.json"
+while True:
+    print("\n1. Add Student")
+    print("2. View Students")
+    print("3. Exit")
 
+    choice = input("Enter your choice: ")
 
-def load_students():
-    if os.path.exists(FILE_NAME):
-        with open(FILE_NAME, "r") as file:
-            return json.load(file)
-    return []
+    if choice == "1":
+        name = input("Enter student name: ")
+        age = input("Enter student age: ")
+        students.append({"name": name, "age": age})
+        print("Student added successfully!")
 
+    elif choice == "2":
+        for student in students:
+            print("Name:", student["name"], "| Age:", student["age"])
 
-def save_students(students):
-    with open(FILE_NAME, "w") as file:
-        json.dump(students, file, indent=4)
+    elif choice == "3":
+        print("Thank you!")
+        break
 
-
-def add_student(students):
-    name = input("Enter student name: ")
-    roll_no = input("Enter roll number: ")
-    marks = input("Enter marks: ")
-
-    student = {
-        "name": name,
-        "roll_no": roll_no,
-        "marks": marks
-    }
-
-    students.append(student)
-    save_students(students)
-    print("Student added successfully!")
-
-
-def view_students(students):
-    if not students:
-        print("No student records found.")
-        return
-
-    for student in students:
-        print("\nName:", student["name"])
-        print("Roll Number:", student["roll_no"])
-        print("Marks:", student["marks"])
-
-
-def search_student(students):
-    roll_no = input("Enter roll number to search: ")
-
-    for student in students:
-        if student["roll_no"] == roll_no:
-            print("Student found!")
-            print(student)
-            return
-
-    print("Student not found.")
-
-
-def delete_student(students):
-    roll_no = input("Enter roll number to delete: ")
-
-    for student in students:
-        if student["roll_no"] == roll_no:
-            students.remove(student)
-            save_students(students)
-            print("Student deleted successfully!")
-            return
-
-    print("Student not found.")
-
-
-def main():
-    students = load_students()
-
-    while True:
-        print("\n--- Student Management System ---")
-        print("1. Add Student")
-        print("2. View Students")
-        print("3. Search Student")
-        print("4. Delete Student")
-        print("5. Exit")
-
-        choice = input("Enter your choice: ")
-
-        if choice == "1":
-            add_student(students)
-        elif choice == "2":
-            view_students(students)
-        elif choice == "3":
-            search_student(students)
-        elif choice == "4":
-            delete_student(students)
-        elif choice == "5":
-            print("Thank you for using the system!")
-            break
-        else:
-            print("Invalid choice. Try again.")
-
-
-if __name__ == "__main__":
-    main()
+    else:
+        print("Invalid choice!")
+        
+        
